@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MV-Robust-Snapshot", "MV-Ro
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapsetVerifier.Plugin.SkinChecks", "MapsetVerifier.Plugin.SkinChecks\MapsetVerifier.Plugin.SkinChecks.csproj", "{2E1A838A-2C4D-47B0-8FE1-5EE0EA6196B6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapsetVerifier.Plugin.RhythmChecks", "MapsetVerifier.Plugin.RhythmChecks\MapsetVerifier.Plugin.RhythmChecks.csproj", "{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MV-Robust-Snapshot.Tests", "MV-Robust-Snapshot.Tests\MV-Robust-Snapshot.Tests.csproj", "{94EC2D84-2C42-4D64-9BD5-8AB4EA0DAD0E}"
 EndProject
 Global
@@ -55,6 +57,18 @@ Global
 		{94EC2D84-2C42-4D64-9BD5-8AB4EA0DAD0E}.Release|x64.Build.0 = Release|Any CPU
 		{94EC2D84-2C42-4D64-9BD5-8AB4EA0DAD0E}.Release|x86.ActiveCfg = Release|Any CPU
 		{94EC2D84-2C42-4D64-9BD5-8AB4EA0DAD0E}.Release|x86.Build.0 = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|x64.Build.0 = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Debug|x86.Build.0 = Debug|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|x64.ActiveCfg = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|x64.Build.0 = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|x86.ActiveCfg = Release|Any CPU
+		{A8C3F210-6D4B-4E9F-9B1A-3C7D5E8F0123}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

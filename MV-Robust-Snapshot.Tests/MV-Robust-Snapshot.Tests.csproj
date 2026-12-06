@@ -34,5 +34,6 @@
   <ItemGroup>
     <ProjectReference Include="../MV-Robust-Snapshot.csproj" />
     <ProjectReference Include="../MapsetVerifier.Plugin.SkinChecks/MapsetVerifier.Plugin.SkinChecks.csproj" />
+    <ProjectReference Include="../MapsetVerifier.Plugin.RhythmChecks/MapsetVerifier.Plugin.RhythmChecks.csproj" />
   </ItemGroup>
 </Project>

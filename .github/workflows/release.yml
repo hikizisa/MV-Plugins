@@ -36,5 +36,6 @@ jobs:
           files: |
             bin/Release/net10.0/MapsetVerifier.Plugin.CustomSnapshots.dll
             MapsetVerifier.Plugin.SkinChecks/bin/Release/net10.0/MapsetVerifier.Plugin.SkinChecks.dll
+            MapsetVerifier.Plugin.RhythmChecks/bin/Release/net10.0/MapsetVerifier.Plugin.RhythmChecks.dll
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

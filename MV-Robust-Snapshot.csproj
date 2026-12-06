@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Remove="MV-Robust-Snapshot.Tests\**" />
     <Compile Remove="MapsetVerifier.Plugin.SkinChecks\**" />
+    <Compile Remove="MapsetVerifier.Plugin.RhythmChecks\**" />
   </ItemGroup>
 
   <ItemGroup>
