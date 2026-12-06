@@ -205,5 +205,40 @@ namespace MV_Robust_Snapshot.Tests
             var issue = Assert.Single(issues);
             Assert.Contains("3/8 active", issue.message);
         }
+
+        [Fact]
+        public void QuarterSliderFollowedByHalfGap_FlagsRare3QuartersActiveGap()
+        {
+            // 150 BPM -> 400 ms per beat, SliderMultiplier 1.4 -> 35 px = 1/4 beat (100 ms).
+            var lines = new List<string>();
+            double t = 0;
+
+            // Common 1/4 sliders followed by 1/4 gaps (start-to-start = 1/2 beat).
+            for (int i = 0; i < 15; i++)
+            {
+                lines.Add($"100,100,{Math.Round(t).ToString(CultureInfo.InvariantCulture)},2,0,L|150:100,1,35");
+                t += 100 + 100; // 1/4 slider + 1/4 passive gap = 1/2 active gap
+            }
+
+            // 1 rare 1/4 slider followed by 1/2 gap -> 3/4 active (onset-to-onset) gap.
+            lines.Add($"100,100,{Math.Round(t).ToString(CultureInfo.InvariantCulture)},2,0,L|150:100,1,35");
+            t += 100 + 200; // 1/4 slider + 1/2 passive gap = 3/4 active gap
+            lines.Add($"256,192,{Math.Round(t).ToString(CultureInfo.InvariantCulture)},1,0,0:0:0:0:");
+
+            string osuContent =
+                "[General]\nMode: 0\n\n" +
+                "[Metadata]\nTitle:Test\nArtist:Test\nCreator:Test\nVersion:Test\n\n" +
+                "[Difficulty]\nSliderMultiplier:1.4\nSliderTickRate:1\n\n" +
+                "[TimingPoints]\n0,400,4,1,0,100,1,0\n\n" +
+                $"[HitObjects]\n{string.Join("\n", lines)}\n";
+
+            File.WriteAllText(Path.Combine(_tempDir, "test.osu"), osuContent);
+            var beatmap = new BeatmapSet(_tempDir).Beatmaps.Single();
+
+            var issues = new CheckUnusualGaps().GetIssues(beatmap).ToList();
+            var issue = Assert.Single(issues);
+            Assert.Equal(Issue.Level.Warning, issue.level);
+            Assert.Contains("3/4 active", issue.message);
+        }
     }
 }

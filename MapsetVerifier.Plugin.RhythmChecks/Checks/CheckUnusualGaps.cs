@@ -55,8 +55,9 @@ namespace MapsetVerifier.Plugin.RhythmChecks.Checks
                         an accidental 3/8 or 5/8 gap between objects will not be flagged as a rare snap, even though it
                         creates an unusual rhythm that should be verified against the song.
 
-                        Active gaps (after circles/fruits/notes) and passive gaps (after slider tails or hold notes) are
-                        tracked separately so common passive post-slider gaps do not mask rare active rhythm gaps."
+                        Active gaps (onset-to-onset between consecutive objects, including slider heads) and passive gaps
+                        (tail-to-onset after sliders or hold notes) are tracked separately so e.g. a 1/4 slider followed by
+                        a 1/2 gap is still caught as a 3/4 active gap."
                     }
                 }
             };
@@ -75,7 +76,7 @@ namespace MapsetVerifier.Plugin.RhythmChecks.Checks
                         "rhythm"
                     )
                         .WithCause(
-                            "A non-unit sub-beat gap between consecutive hit objects is used 3 times or less in the same difficulty (tracked separately for active and passive rhythms)."
+                            "A non-unit sub-beat gap between consecutive hit objects is used 3 times or less in the same difficulty (tracked separately for active onset-to-onset and passive tail-to-onset rhythms)."
                         )
                 },
                 {
@@ -157,39 +158,12 @@ namespace MapsetVerifier.Plugin.RhythmChecks.Checks
                 if (prev is Spinner || next is Spinner || prev is Bananas || next is Bananas)
                     continue;
 
-                double prevEnd = prev.GetEndTime();
-                double nextStart = next.time;
-                double gapMs = nextStart - prevEnd;
+                // Active (onset-to-onset) gap for all consecutive objects, including slider/hold heads.
+                RecordGap(beatmap, prev.time, next.time, isPassive: false, gapCounts, entries);
 
-                // Skip simultaneous/overlapping objects and multi-beat rests.
-                if (gapMs <= 1.0)
-                    continue;
-
-                var line1 = beatmap.GetTimingLine<UninheritedLine>(prevEnd);
-                var line2 = beatmap.GetTimingLine<UninheritedLine>(nextStart);
-                if (line1 == null || line2 == null || line1 != line2 || line1.msPerBeat <= 0)
-                    continue;
-
-                if (gapMs >= line1.msPerBeat - SnapToleranceMs)
-                    continue;
-
-                if (beatmap.GetUnsnapIssue(prevEnd) != null || beatmap.GetUnsnapIssue(nextStart) != null)
-                    continue;
-
-                if (beatmap.GetLowestDivisor(prevEnd) == 0 || beatmap.GetLowestDivisor(nextStart) == 0)
-                    continue;
-
-                var quantized = QuantizeSubBeatGap(gapMs, line1.msPerBeat);
-                if (quantized == null)
-                    continue;
-
-                bool isPassive = prev is Slider || prev is JuiceStream || prev is HoldNote;
-                var key = new GapKey(quantized.Value, isPassive);
-                gapCounts[key] = gapCounts.GetValueOrDefault(key) + 1;
-
-                // Unit fractions (1/N) are already covered by CheckWrongSnapping.
-                if (quantized.Value.Num > 1)
-                    entries.Add((key, Timestamp.Get(nextStart)));
+                // Passive (tail-to-onset) gap for sliders and hold notes.
+                if (prev is Slider || prev is JuiceStream || prev is HoldNote)
+                    RecordGap(beatmap, prev.GetEndTime(), next.time, isPassive: true, gapCounts, entries);
             }
 
             if (gapCounts.Count == 0)
@@ -252,6 +226,45 @@ namespace MapsetVerifier.Plugin.RhythmChecks.Checks
                 percentWarningStamps.Distinct().ToList(),
                 percentMinorStamps.Distinct().ToList()
             );
+        }
+
+        private static void RecordGap(
+            Beatmap beatmap,
+            double startTime,
+            double endTime,
+            bool isPassive,
+            Dictionary<GapKey, int> gapCounts,
+            List<(GapKey Key, string Timestamp)> entries
+        )
+        {
+            double gapMs = endTime - startTime;
+            if (gapMs <= 1.0)
+                return;
+
+            var line1 = beatmap.GetTimingLine<UninheritedLine>(startTime);
+            var line2 = beatmap.GetTimingLine<UninheritedLine>(endTime);
+            if (line1 == null || line2 == null || line1 != line2 || line1.msPerBeat <= 0)
+                return;
+
+            if (gapMs >= line1.msPerBeat - SnapToleranceMs)
+                return;
+
+            if (beatmap.GetUnsnapIssue(startTime) != null || beatmap.GetUnsnapIssue(endTime) != null)
+                return;
+
+            if (beatmap.GetLowestDivisor(startTime) == 0 || beatmap.GetLowestDivisor(endTime) == 0)
+                return;
+
+            var quantized = QuantizeSubBeatGap(gapMs, line1.msPerBeat);
+            if (quantized == null)
+                return;
+
+            var key = new GapKey(quantized.Value, isPassive);
+            gapCounts[key] = gapCounts.GetValueOrDefault(key) + 1;
+
+            // Unit fractions (1/N) are already covered by CheckWrongSnapping.
+            if (quantized.Value.Num > 1)
+                entries.Add((key, Timestamp.Get(endTime)));
         }
 
         internal static GapFraction? QuantizeSubBeatGap(double gapMs, double msPerBeat)
