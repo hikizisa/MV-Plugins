@@ -49,110 +49,44 @@ namespace MV_Robust_Snapshot.Tests
         }
 
         [Fact]
-        public void TestCursorMissingTrail()
+        public void TestComboburstTooTall()
         {
-            CreateTestPng("cursor.png", 64, 64, new Rgba32(255, 255, 255, 255));
+            CreateTestPng("comboburst.png", 256, 800, new Rgba32(255, 255, 255, 255));
             var set = CreateMockBeatmapSet();
-
-            var check = new CheckCompleteSkinSets();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Contains(issues, i => i.message.Contains("cursortrail.png"));
-        }
-
-        [Fact]
-        public void TestCursorComplete()
-        {
-            CreateTestPng("cursor.png", 64, 64, new Rgba32(255, 255, 255, 255));
-            CreateTestPng("cursortrail.png", 64, 64, new Rgba32(255, 255, 255, 255));
-            var set = CreateMockBeatmapSet();
-
-            var check = new CheckCompleteSkinSets();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Empty(issues);
-        }
-
-        [Fact]
-        public void TestHitcircleSetMissingApproachCircle()
-        {
-            CreateTestPng("hitcircle.png", 128, 128, new Rgba32(200, 200, 200, 255));
-            CreateTestPng("hitcircleoverlay.png", 128, 128, new Rgba32(255, 255, 255, 255));
-            var set = CreateMockBeatmapSet();
-
-            var check = new CheckCompleteSkinSets();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Contains(issues, i => i.message.Contains("Hitcircle Set") && i.message.Contains("approachcircle.png"));
-        }
-
-        [Fact]
-        public void TestComboNumbersIncompleteGroup()
-        {
-            CreateTestPng("hitcircle.png", 128, 128, new Rgba32(200, 200, 200, 255));
-            CreateTestPng("hitcircleoverlay.png", 128, 128, new Rgba32(255, 255, 255, 255));
-            CreateTestPng("approachcircle.png", 128, 128, new Rgba32(255, 255, 255, 255));
-            CreateTestPng("default-0.png", 32, 32, new Rgba32(255, 255, 255, 255));
-
-            var set = CreateMockBeatmapSet();
-            var check = new CheckCompleteSkinSets();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Contains(issues, i => i.message.Contains("ComboNumbers"));
-        }
-
-        [Fact]
-        public void TestCatchFruitWrongDimension()
-        {
-            CreateTestPng("fruit-apple.png", 100, 100, new Rgba32(128, 128, 128, 255));
-            var set = CreateMockBeatmapSet(Beatmap.Mode.Catch);
 
             var check = new CheckSkinDimensions();
             var issues = check.GetIssues(set).ToList();
 
-            Assert.Contains(issues, i => i.message.Contains("100x100 px"));
+            Assert.Contains(issues, i => i.message.Contains("800 px > 768 px"));
         }
 
         [Fact]
-        public void TestCatchFruitCorrectDimension()
+        public void TestComboburstValidHeight()
         {
-            CreateTestPng("fruit-apple.png", 128, 128, new Rgba32(128, 128, 128, 255));
-            var set = CreateMockBeatmapSet(Beatmap.Mode.Catch);
+            CreateTestPng("comboburst.png", 256, 768, new Rgba32(255, 255, 255, 255));
+            var set = CreateMockBeatmapSet();
 
             var check = new CheckSkinDimensions();
             var issues = check.GetIssues(set).ToList();
 
             Assert.Empty(issues);
-        }
-
-        [Fact]
-        public void TestCatchCatcherRequiresSkinIniV2()
-        {
-            CreateTestPng("fruit-catcher-idle.png", 306, 320, new Rgba32(128, 128, 128, 255));
-            var set = CreateMockBeatmapSet(Beatmap.Mode.Catch);
-
-            var check = new CheckCatchSkinRules();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Contains(issues, i => i.message.Contains("Version: 2"));
-
-            File.WriteAllText(Path.Combine(_tempDir, "skin.ini"), "[General]\nVersion: 2.5\n");
-            var issuesAfter = check.GetIssues(set).ToList();
-            Assert.DoesNotContain(issuesAfter, i => i.message.Contains("Version: 2"));
         }
 
         [Fact]
         public void TestCatchFruitGreyscaleRequirement()
         {
             CreateTestPng("fruit-apple.png", 128, 128, new Rgba32(255, 0, 0, 255));
+            CreateTestPng("fruit-pear.png", 128, 128, new Rgba32(0, 200, 0, 255));
             var set = CreateMockBeatmapSet(Beatmap.Mode.Catch);
 
             var check = new CheckCatchSkinRules();
             var issues = check.GetIssues(set).ToList();
 
-            Assert.Contains(issues, i => i.message.Contains("non-greyscale"));
+            Assert.Contains(issues, i => i.message.Contains("fruit-apple.png") && i.message.Contains("non-greyscale"));
+            Assert.Contains(issues, i => i.message.Contains("fruit-pear.png") && i.message.Contains("non-greyscale"));
 
             CreateTestPng("fruit-apple.png", 128, 128, new Rgba32(160, 160, 160, 255));
+            CreateTestPng("fruit-pear.png", 128, 128, new Rgba32(160, 160, 160, 255));
             var issuesAfter = check.GetIssues(set).ToList();
             Assert.DoesNotContain(issuesAfter, i => i.message.Contains("non-greyscale"));
         }
@@ -171,18 +105,6 @@ namespace MV_Robust_Snapshot.Tests
             CreateTestPng("cursormiddle.png", 32, 32, new Rgba32(0, 0, 0, 0));
             var issuesWithMiddle = check.GetIssues(set).ToList();
             Assert.DoesNotContain(issuesWithMiddle, i => i.message.Contains("cursormiddle.png"));
-        }
-
-        [Fact]
-        public void TestModeMismatchWarning()
-        {
-            CreateTestPng("mania-hit300.png", 64, 64, new Rgba32(255, 255, 255, 255));
-            var set = CreateMockBeatmapSet(Beatmap.Mode.Standard);
-
-            var check = new CheckUnusedSkinFiles();
-            var issues = check.GetIssues(set).ToList();
-
-            Assert.Contains(issues, i => i.message.Contains("osu!mania skin element"));
         }
 
         [Fact]

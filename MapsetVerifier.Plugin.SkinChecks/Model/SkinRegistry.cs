@@ -15,7 +15,6 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
             RegisterTaikoSets();
             RegisterCatchSets();
             RegisterManiaSets();
-            RegisterInterfaceSets();
         }
 
         private static void RegisterOsuSets()
@@ -130,10 +129,14 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                 SkinMode.Taiko,
                 new List<SkinElementRequirement>
                 {
-                    new("taiko-hitcircle.png", isRequired: true),
-                    new("taiko-hitcircleoverlay.png", isRequired: true),
-                    new("taiko-bigcircle.png", isRequired: true),
-                    new("taiko-bigcircleoverlay.png", isRequired: true)
+                    new("taikohitcircle.png", isRequired: true),
+                    new("taikohitcircleoverlay{-n}.png", isRequired: true, isAnimatable: true),
+                    new("taikobigcircle.png", isRequired: true),
+                    new("taikobigcircleoverlay{-n}.png", isRequired: true, isAnimatable: true),
+                    new("sliderscorepoint.png", isRequired: true),
+                    new("taiko-roll-middle.png", isRequired: true),
+                    new("taiko-roll-end.png", isRequired: true),
+                    new("spinner-warning.png", isRequired: true)
                 }
             ));
 
@@ -142,11 +145,11 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                 SkinMode.Taiko,
                 new List<SkinElementRequirement>
                 {
-                    new("taiko-hit0.png", isRequired: true),
-                    new("taiko-hit100.png", isRequired: true),
-                    new("taiko-hit100k.png", isRequired: true),
-                    new("taiko-hit300.png", isRequired: true),
-                    new("taiko-hit300k.png", isRequired: true)
+                    new("taiko-hit0{-n}.png", isRequired: true, isAnimatable: true),
+                    new("taiko-hit100{-n}.png", isRequired: true, isAnimatable: true),
+                    new("taiko-hit100k{-n}.png", isRequired: true, isAnimatable: true),
+                    new("taiko-hit300{-n}.png", isRequired: true, isAnimatable: true),
+                    new("taiko-hit300k{-n}.png", isRequired: true, isAnimatable: true)
                 }
             ));
 
@@ -157,8 +160,7 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                 {
                     new("pippidonclear{-n}.png", isRequired: true, isAnimatable: true),
                     new("pippidonfail{-n}.png", isRequired: true, isAnimatable: true),
-                    new("pippidondosdon{-n}.png", isRequired: true, isAnimatable: true),
-                    new("pippidoidle{-n}.png", isRequired: true, isAnimatable: true),
+                    new("pippidonidle{-n}.png", isRequired: true, isAnimatable: true),
                     new("pippidonkiai{-n}.png", isRequired: true, isAnimatable: true)
                 }
             ));
@@ -177,6 +179,8 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                     new("fruit-grapes-overlay.png", isRequired: true),
                     new("fruit-orange.png", isRequired: true),
                     new("fruit-orange-overlay.png", isRequired: true),
+                    new("fruit-pear.png", isRequired: true),
+                    new("fruit-pear-overlay.png", isRequired: true),
                     new("fruit-bananas.png", isRequired: true),
                     new("fruit-bananas-overlay.png", isRequired: true),
                     new("fruit-drop.png", isRequired: true),
@@ -190,9 +194,9 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                 SkinMode.Catch,
                 new List<SkinElementRequirement>
                 {
-                    new("fruit-catcher-idle.png", isRequired: true),
-                    new("fruit-catcher-fail.png", isRequired: true),
-                    new("fruit-catcher-kiai.png", isRequired: true)
+                    new("fruit-catcher-idle{-n}.png", isRequired: true, isAnimatable: true),
+                    new("fruit-catcher-fail{-n}.png", isRequired: true, isAnimatable: true),
+                    new("fruit-catcher-kiai{-n}.png", isRequired: true, isAnimatable: true)
                 }
             ));
         }
@@ -223,67 +227,6 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
                     new("stage-light.png", isRequired: false),
                     new("stage-left.png", isRequired: false),
                     new("stage-right.png", isRequired: false)
-                }
-            ));
-        }
-
-        private static void RegisterInterfaceSets()
-        {
-            AllSets.Add(new SkinSetDefinition(
-                "Scorebar Set",
-                SkinMode.General,
-                new List<SkinElementRequirement>
-                {
-                    new("scorebar-bg.png", isRequired: true),
-                    new("scorebar-colour{-n}.png", isRequired: true, isAnimatable: true),
-                    new("scorebar-ki.png", isRequired: true),
-                    new("scorebar-kidanger.png", isRequired: true),
-                    new("scorebar-kidanger2.png", isRequired: true)
-                }
-            ));
-
-            var scoreDigits = new List<SkinElementRequirement>();
-            for (int i = 0; i <= 9; i++)
-            {
-                scoreDigits.Add(new SkinElementRequirement($"score-{i}.png", isRequired: false, group: "ScoreDigits"));
-            }
-            scoreDigits.Add(new SkinElementRequirement("score-percent.png", isRequired: false, group: "ScoreDigits"));
-            scoreDigits.Add(new SkinElementRequirement("score-x.png", isRequired: false, group: "ScoreDigits"));
-            AllSets.Add(new SkinSetDefinition("Score Numbers Set", SkinMode.General, scoreDigits));
-
-            AllSets.Add(new SkinSetDefinition(
-                "Section Indicator Set",
-                SkinMode.General,
-                new List<SkinElementRequirement>
-                {
-                    new("section-pass.png", isRequired: true),
-                    new("section-fail.png", isRequired: true)
-                }
-            ));
-
-            AllSets.Add(new SkinSetDefinition(
-                "Pause Screen Set",
-                SkinMode.General,
-                new List<SkinElementRequirement>
-                {
-                    new("pause-overlay.png", isRequired: true),
-                    new("pause-continue.png", isRequired: true),
-                    new("pause-retry.png", isRequired: true),
-                    new("pause-back.png", isRequired: true),
-                    new("fail-background.png", isRequired: false)
-                }
-            ));
-
-            AllSets.Add(new SkinSetDefinition(
-                "Countdown Set",
-                SkinMode.General,
-                new List<SkinElementRequirement>
-                {
-                    new("count1.png", isRequired: true),
-                    new("count2.png", isRequired: true),
-                    new("count3.png", isRequired: true),
-                    new("go.png", isRequired: true),
-                    new("ready.png", isRequired: true)
                 }
             ));
         }

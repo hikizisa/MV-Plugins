@@ -33,34 +33,5 @@ namespace MapsetVerifier.Plugin.SkinChecks.Model
 
             return assets;
         }
-
-        public static HashSet<SkinMode> GetPresentModes(BeatmapSet beatmapSet)
-        {
-            var modes = new HashSet<SkinMode> { SkinMode.General };
-            foreach (var bm in beatmapSet.Beatmaps)
-            {
-                switch (bm.GeneralSettings.mode)
-                {
-                    case Beatmap.Mode.Standard:
-                        modes.Add(SkinMode.Standard);
-                        break;
-                    case Beatmap.Mode.Taiko:
-                        modes.Add(SkinMode.Taiko);
-                        break;
-                    case Beatmap.Mode.Catch:
-                        modes.Add(SkinMode.Catch);
-                        break;
-                    case Beatmap.Mode.Mania:
-                        modes.Add(SkinMode.Mania);
-                        break;
-                }
-            }
-            return modes;
-        }
-
-        public static bool HasSpinners(BeatmapSet beatmapSet)
-        {
-            return beatmapSet.Beatmaps.Any(bm => bm.HitObjects.Any(ho => ho.type.HasFlag(HitObject.Types.Spinner)));
-        }
     }
 }

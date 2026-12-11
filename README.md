@@ -15,18 +15,11 @@ Replaces Mapset Verifier's default `BeatmapDiffer` snapshot comparison with robu
 - **Break Shift Grouping**: Automatically groups uniform break time changes with section timing shifts.
 
 ### 2. Skin Checks (`MapsetVerifier.Plugin.SkinChecks.dll`)
-Enforces the official [osu! Ranking Criteria (Skinning)](https://osu.ppy.sh/wiki/en/Rules/Ranking_criteria) and [Skin Set List](https://osu.ppy.sh/wiki/en/Rules/Ranking_criteria/Skin_set_list) across all modes (**osu!standard**, **osu!taiko**, **osu!catch**, and **osu!mania**):
-- **Complete Skin Sets**: Verifies that when any gameplay element of a set is skinned in a beatmap folder, all required elements in that set are present (e.g., `cursor.png` + `cursortrail.png`, `hitcircle.png` + `hitcircleoverlay` + `approachcircle.png`).
-- **Grouped Digit Sets**: Ensures digits are fully skinned together (e.g., `default-0` through `default-9`, `score-0` through `score-9`).
-- **Catch Hitbox Dimensions**: Enforces strict pixel dimensions for osu!catch hitboxes:
-  - Fruits: $128 \times 128$ px ($256 \times 256$ @2x)
-  - Drops: $82 \times 103$ px ($164 \times 206$ @2x)
-  - Catcher: $306 \times 320$ px ($612 \times 640$ @2x)
-- **Catch Rules**: Checks that custom catchers declare `Version: 2` or higher in `skin.ini`, and verifies fruit sprites are greyscale for combo tintability.
-- **Comboburst Limits**: Checks that comboburst assets do not exceed the $768$ px maximum height.
-- **Element Visibility**: Ensures gameplay elements are not completely transparent or 0-alpha (with exemption for `cursormiddle.png` and `fruit-drop-empty.png`).
-- **Mode Mismatches**: Warns when skin assets for a different mode (e.g., Taiko or Mania assets) are bundled into a set without matching difficulties.
-- **File Integrity**: Flags 0-byte or corrupted image files.
+Complements upstream Mapset Verifier's built-in skin checks with additional [osu! Ranking Criteria (Skinning)](https://osu.ppy.sh/wiki/en/Rules/Ranking_criteria) and integrity checks:
+- **Catch Fruit Greyscale**: Verifies osu!catch base fruit sprites (`fruit-apple`, `fruit-bananas`, `fruit-grapes`, `fruit-orange`, `fruit-pear`) are greyscale so combo colours can tint them.
+- **Comboburst Limits**: Checks that comboburst assets do not exceed the $768$ px maximum height ($1536$ px for `@2x`).
+- **Element Visibility**: Ensures gameplay elements are not completely transparent or 0-alpha (with exemptions for `cursormiddle.png` and `fruit-drop-empty.png`).
+- **File Integrity**: Flags 0-byte or corrupted skin image files.
 
 ---
 

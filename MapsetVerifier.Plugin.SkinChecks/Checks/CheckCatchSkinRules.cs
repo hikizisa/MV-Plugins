@@ -19,20 +19,13 @@ namespace MapsetVerifier.Plugin.SkinChecks.Checks
             new CheckMetadata
             {
                 Category = "Skinning",
-                Message = "osu!catch catcher format and fruit colors",
+                Message = "osu!catch fruit colors",
                 Author = "MapsetVerifier"
             };
 
         public override Dictionary<string, IssueTemplate> GetTemplates() =>
             new Dictionary<string, IssueTemplate>
             {
-                {
-                    "CatcherV2Required",
-                    new IssueTemplate(
-                        Issue.Level.Problem,
-                        "Custom catcher elements are included, but skin.ini does not specify \"Version: 2\" or higher under [General] (found: {0}). Custom catchers require v2 skin format.",
-                        "Current Version")
-                },
                 {
                     "FruitNotGreyscale",
                     new IssueTemplate(
@@ -49,21 +42,8 @@ namespace MapsetVerifier.Plugin.SkinChecks.Checks
             if (!assets.Any())
                 return issues;
 
-            // 1. Check Catcher v2 requirement
-            bool hasCustomCatcher = assets.Any(a => a.RawBaseName.StartsWith("fruit-catcher"));
-            if (hasCustomCatcher)
-            {
-                string skinIniPath = Path.Combine(beatmapSet.SongPath, "skin.ini");
-                var ini = SkinIni.Parse(skinIniPath);
-                if (ini.Version < 2.0)
-                {
-                    string verStr = File.Exists(skinIniPath) ? ini.Version.ToString("0.0") : "missing skin.ini (defaults to 1.0)";
-                    issues.Add(new Issue(GetTemplate("CatcherV2Required"), null, verStr));
-                }
-            }
-
-            // 2. Check Fruits greyscale requirement (only base fruit sprites, not overlays)
-            string[] fruitBases = { "fruit-apple", "fruit-bananas", "fruit-grapes", "fruit-orange" };
+            // Check Fruits greyscale requirement (only base fruit sprites, not overlays)
+            string[] fruitBases = { "fruit-apple", "fruit-bananas", "fruit-grapes", "fruit-orange", "fruit-pear" };
             foreach (var asset in assets)
             {
                 if (!fruitBases.Contains(asset.RawBaseName))
